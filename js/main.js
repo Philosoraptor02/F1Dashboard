@@ -29,7 +29,7 @@ const NATIONALITY_FLAGS = {
     "Danish": "🇩🇰",
     "Chinese": "🇨🇳",
     "New Zealander": "🇳🇿",
-    "Argentinian": "🇦🇷"
+    "Argentine": "🇦🇷"
 };
 let allRaces = [];
 
