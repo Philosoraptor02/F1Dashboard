@@ -11,26 +11,25 @@ const STANDINGS_URL = "https://api.jolpi.ca/ergast/f1/current/driverStandings.js
 const SCHEDULE_URL = "https://api.jolpi.ca/ergast/f1/current.json";
 //driver nationalities from API to flag mapping.
 const NATIONALITY_FLAGS = {
-    British: "🇬🇧",
-    Dutch: "🇳🇱",
-    Monegasque: "🇲🇨",
-    Spanish: "🇪🇸",
-    Australian: "🇦🇺",
-    Italian: "🇮🇹",
-    French: "🇫🇷",
-    German: "🇩🇪",
-    Canadian: "🇨🇦",
-    Japanese: "🇯🇵",
-    Thai: "🇹🇭",
-    Finnish: "🇫🇮",
-    Brazilian: "🇧🇷",
-    Mexican: "🇲🇽",
-    American: "🇺🇸",
-    Danish: "🇩🇰",
-    Chinese: "🇨🇳",
-    NewZealander: "🇳🇿",
-    Argentine: "🇦🇷",
-    Argentinian: "🇦🇷"
+    "British": "🇬🇧",
+    "Dutch": "🇳🇱",
+    "Monegasque": "🇲🇨",
+    "Spanish": "🇪🇸",
+    "Australian": "🇦🇺",
+    "Italian": "🇮🇹",
+    "French": "🇫🇷",
+    "German": "🇩🇪",
+    "Canadian": "🇨🇦",
+    "Japanese": "🇯🇵",
+    "Thai": "🇹🇭",
+    "Finnish": "🇫🇮",
+    "Brazilian": "🇧🇷",
+    "Mexican": "🇲🇽",
+    "American": "🇺🇸",
+    "Danish": "🇩🇰",
+    "Chinese": "🇨🇳",
+    "New Zealander": "🇳🇿",
+    "Argentinian": "🇦🇷"
 };
 let allRaces = [];
 
