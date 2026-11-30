@@ -73,7 +73,7 @@ const FLAG_CODE_MAP = {
     Japanese: "jp",
     Mexican: "mx",
     Monegasque: "mc",
-    "New Zealander": "nv", // change to "nz" if you rename nv.svg
+    "New Zealander": "nz",
     Spanish: "es",
     Swiss: "ch",
     Thai: "th",
