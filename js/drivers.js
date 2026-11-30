@@ -126,17 +126,34 @@ async function loadDrivers() {
             opt.textContent = `${driver.givenName} ${driver.familyName}`;
             driverSelect.appendChild(opt);
         });
-
         driverSelect.disabled = false;
 
+        //read URL parameter.
+        const urlParams = new URLSearchParams(window.location.search);
+        //get the driver id from the URL.
+        //returns null if no driver was specified.
+        const requestedDriverId = urlParams.get("driver");
+        //get the favourite driver saved in localStorage.
         const favDriver = getSavedItem(FAV_DRIVER_KEY);
-        const initialId = driversById.has(favDriver?.driverId)
-            ? favDriver.driverId
-            : drivers[0].driverId;
+        //
+        let initialId;
+        if (driversById.has(requestedDriverId)) {
+            initialId = requestedDriverId;
+        } else if (driversById.has(favDriver?.driverId)) {
+            initialId = favDriver.driverId;
+        } else {
+            initialId = drivers[0].driverId;
+        }
 
+        // Update the dropdown to show the selected driver.
         driverSelect.value = initialId;
+
+        // Display the selected driver's biography.
         renderBio(driversById.get(initialId));
+
+        // Fetch and display the driver's season results.
         loadDriverResults(initialId);
+
     } catch (err) {
         loadingEl.classList.add("hidden");
         errorEl.textContent = `Could not load drivers list. (${err.message})`;

@@ -9,7 +9,29 @@ import {
 
 const STANDINGS_URL = "https://api.jolpi.ca/ergast/f1/current/driverStandings.json";
 const SCHEDULE_URL = "https://api.jolpi.ca/ergast/f1/current.json";
-
+//driver nationalities from API to flag mapping.
+const NATIONALITY_FLAGS = {
+    British: "🇬🇧",
+    Dutch: "🇳🇱",
+    Monegasque: "🇲🇨",
+    Spanish: "🇪🇸",
+    Australian: "🇦🇺",
+    Italian: "🇮🇹",
+    French: "🇫🇷",
+    German: "🇩🇪",
+    Canadian: "🇨🇦",
+    Japanese: "🇯🇵",
+    Thai: "🇹🇭",
+    Finnish: "🇫🇮",
+    Brazilian: "🇧🇷",
+    Mexican: "🇲🇽",
+    American: "🇺🇸",
+    Danish: "🇩🇰",
+    Chinese: "🇨🇳",
+    NewZealander: "🇳🇿",
+    Argentine: "🇦🇷",
+    Argentinian: "🇦🇷"
+};
 let allRaces = [];
 
 function saveFavourite(key, item) {
@@ -123,8 +145,23 @@ async function loadStandings() {
             const posTd = document.createElement("td");
             posTd.textContent = entry.position;
 
+            //table cell for drivers name
             const driverTd = document.createElement("td");
-            driverTd.textContent = `${entry.Driver.givenName} ${entry.Driver.familyName}`;
+            //create clickable link
+            const driverLink = document.createElement("a");
+            //build URL using driver id from api
+            driverLink.href = `drivers.html?driver=${encodeURIComponent(entry.Driver.driverId)}`;
+            //display first and last name as link text
+            //get the driver nationality from the API.
+            const nationality = entry.Driver.nationality;
+            //look up the flag. Use a globe if not found.
+            const flag = NATIONALITY_FLAGS[nationality] ?? "🌐";
+            //display the flag beside the driver's name.
+            driverLink.textContent =`${entry.Driver.givenName} ${entry.Driver.familyName} ${flag} `;
+            //css class
+            driverLink.className = "driver-link";
+            //add link to table cell
+            driverTd.appendChild(driverLink);
 
             const constructor = entry.Constructors[0];
             const teamTd = document.createElement("td");
