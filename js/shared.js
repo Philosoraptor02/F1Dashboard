@@ -49,3 +49,72 @@ export function initColorblindToggle() {
         localStorage.setItem("colorblindMode", String(isActive));
     });
 }
+
+const FLAG_DIR = "assets/flags/4x3";
+
+const FLAG_CODE_MAP = {
+    // Driver and constructor nationalities
+    American: "us",
+    Argentine: "ar",
+    Argentinian: "ar",
+    Australian: "au",
+    Austrian: "at",
+    Belgian: "be",
+    Brazilian: "br",
+    British: "gb",
+    Canadian: "ca",
+    Chinese: "cn",
+    Danish: "dk",
+    Dutch: "nl",
+    Finnish: "fi",
+    French: "fr",
+    German: "de",
+    Italian: "it",
+    Japanese: "jp",
+    Mexican: "mx",
+    Monegasque: "mc",
+    "New Zealander": "nv", // change to "nz" if you rename nv.svg
+    Spanish: "es",
+    Swiss: "ch",
+    Thai: "th",
+
+    // Circuit hosts
+    Australia: "au",
+    Austria: "at",
+    Azerbaijan: "az",
+    Bahrain: "bh",
+    Belgium: "be",
+    Brazil: "br",
+    Canada: "ca",
+    China: "cn",
+    Hungary: "hu",
+    Italy: "it",
+    Japan: "jp",
+    Malaysia: "my",
+    Mexico: "mx",
+    Monaco: "mc",
+    Netherlands: "nl",
+    Qatar: "qa",
+    "Saudi Arabia": "sa",
+    Singapore: "sg",
+    Spain: "es",
+    UAE: "ae",
+    "United Arab Emirates": "ae",
+    UK: "gb",
+    "United Kingdom": "gb",
+    USA: "us",
+    "United States": "us",
+};
+
+export function createFlagImg(key) {
+    const code = FLAG_CODE_MAP[key];
+    if (!code) return null;
+
+    const img = document.createElement("img");
+    img.src = `${FLAG_DIR}/${code}.svg`;
+    img.alt = `${key} flag`;
+    img.className = "flag-icon";
+    img.loading = "lazy";
+    img.addEventListener("error", () => img.remove());
+    return img;
+}

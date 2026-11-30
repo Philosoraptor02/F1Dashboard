@@ -3,6 +3,7 @@ import {
     fetchJson,
     getSavedItem,
     initColorblindToggle,
+    createFlagImg,
 } from "./shared.js";
 
 const DRIVERS_URL = "https://api.jolpi.ca/ergast/f1/current/drivers.json";
@@ -17,7 +18,7 @@ const tbody = document.querySelector("#driver-results-body");
 
 let driversById = new Map();
 
-function createBioStat(label, value) {
+function createBioStat(label, value, flagEl = null) {
     const stat = document.createElement("div");
     stat.className = "bio-stat";
 
@@ -27,7 +28,8 @@ function createBioStat(label, value) {
 
     const valueEl = document.createElement("div");
     valueEl.className = "bio-stat-value";
-    valueEl.textContent = value;
+    if (flagEl) valueEl.appendChild(flagEl);
+    valueEl.append(value);
 
     stat.append(labelEl, valueEl);
     return stat;
@@ -40,7 +42,7 @@ function renderBio(driver) {
     bioCard.append(
         createBioStat("Number", driver.permanentNumber ? `#${driver.permanentNumber}` : "N/A"),
         createBioStat("Code", driver.code ?? "N/A"),
-        createBioStat("Nationality", driver.nationality ?? "N/A"),
+        createBioStat("Nationality", driver.nationality ?? "N/A", createFlagImg(driver.nationality)),
         createBioStat("Date of Birth", driver.dateOfBirth ?? "N/A")
     );
 }
@@ -75,7 +77,9 @@ async function loadDriverResults(driverId) {
             roundTd.textContent = race.round;
 
             const raceTd = document.createElement("td");
-            raceTd.textContent = race.raceName;
+            const hostFlag = createFlagImg(race.Circuit?.Location?.country);
+            if (hostFlag) raceTd.appendChild(hostFlag);
+            raceTd.append(` ${race.raceName}`);
 
             const gridTd = document.createElement("td");
             gridTd.textContent = result.grid;

@@ -278,6 +278,7 @@ section h2 {
     flex-direction: column;
     gap: 0.4rem;
 }
+
 .race-date {
     color: var(--text-muted);
     font-size: 0.9rem;
@@ -432,6 +433,15 @@ select {
     font-weight: 600;
 }
 
+.flag-icon {
+    width: 22px;
+    height: 15px;
+    object-fit: cover;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 0.4rem;
+}
+
 /* =========================================
    Desktop Breakpoint
    ========================================= */
@@ -458,23 +468,30 @@ select {
     }
 }
 
-    /*driver links*/
-    .driver-link {
-        color: var(--text-primary);
-        text-decoration: none;
-        border-bottom: 1px solid #777785;
-        padding-bottom: 2px;
-        transition: color 0.2s ease, border-color 0.2s ease;
-    }
+/* =========================================
+   Driver Links
+   ========================================= */
+.driver-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    border-bottom: 1px solid #777785;
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
 
-    /*hover effect for links */
-    .driver-link:hover {
-        color: #ffffff;
-        border-bottom-color: var(--accent-f1);
-    }
-    /*keyboard navigation accessibilty */
-    .driver-link:focus-visible {
-        outline: 2px solid var(--focus-ring);
-        outline-offset: 4px;
-        border-bottom-color: var(--accent-f1);
-    }
+/* =========================================
+   Driver Links - Hover & Focus States
+   ========================================= */
+.driver-link:hover {
+    color: #ffffff;
+    border-bottom-color: var(--accent-f1);
+}
+
+/* =========================================
+   Driver Links - Focus Visible State
+   ========================================= */
+.driver-link:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
+    border-bottom-color: var(--accent-f1);
+}

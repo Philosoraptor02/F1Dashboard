@@ -5,32 +5,12 @@ import {
     fetchJson,
     getSavedItem,
     initColorblindToggle,
+    createFlagImg,
 } from "./shared.js";
 
 const STANDINGS_URL = "https://api.jolpi.ca/ergast/f1/current/driverStandings.json";
 const SCHEDULE_URL = "https://api.jolpi.ca/ergast/f1/current.json";
-//driver nationalities from API to flag mapping.
-const NATIONALITY_FLAGS = {
-    "British": "🇬🇧",
-    "Dutch": "🇳🇱",
-    "Monegasque": "🇲🇨",
-    "Spanish": "🇪🇸",
-    "Australian": "🇦🇺",
-    "Italian": "🇮🇹",
-    "French": "🇫🇷",
-    "German": "🇩🇪",
-    "Canadian": "🇨🇦",
-    "Japanese": "🇯🇵",
-    "Thai": "🇹🇭",
-    "Finnish": "🇫🇮",
-    "Brazilian": "🇧🇷",
-    "Mexican": "🇲🇽",
-    "American": "🇺🇸",
-    "Danish": "🇩🇰",
-    "Chinese": "🇨🇳",
-    "New Zealander": "🇳🇿",
-    "Argentine": "🇦🇷"
-};
+
 let allRaces = [];
 
 function saveFavourite(key, item) {
@@ -152,11 +132,10 @@ async function loadStandings() {
             driverLink.href = `drivers.html?driver=${encodeURIComponent(entry.Driver.driverId)}`;
             //display first and last name as link text
             //get the driver nationality from the API.
-            const nationality = entry.Driver.nationality;
-            //look up the flag. Use a globe if not found.
-            const flag = NATIONALITY_FLAGS[nationality] ?? "🌐";
-            //display the flag beside the driver's name.
-            driverLink.textContent =`${entry.Driver.givenName} ${entry.Driver.familyName} ${flag} `;
+            const flag = createFlagImg(entry.Driver.nationality);
+            if (flag) driverLink.appendChild(flag);
+            driverLink.append(`${entry.Driver.givenName} ${entry.Driver.familyName}`);
+
             //css class
             driverLink.className = "driver-link";
             //add link to table cell
@@ -237,11 +216,11 @@ async function loadSchedule() {
     const listEl = document.querySelector("#schedule-list");
     const filterEl = document.querySelector("#schedule-filter");
 
-    
+
     filterEl.disabled = true;
 
     try {
-        
+
         const data = await fetchJson(SCHEDULE_URL);
         allRaces = data.MRData.RaceTable.Races ?? [];
         loadingEl.classList.add("hidden");
@@ -253,8 +232,8 @@ async function loadSchedule() {
         loadingEl.classList.add("hidden");
         listEl.classList.add("hidden");
 
-        
-        errorEl.textContent =`Could not load schedule. (${err.message})`;
+
+        errorEl.textContent = `Could not load schedule. (${err.message})`;
         errorEl.classList.remove("hidden");
     }
 }
@@ -265,11 +244,11 @@ function renderSchedule() {
 
     let racesToShow;
 
-    if(filter === "all") {
+    if (filter === "all") {
         racesToShow = allRaces;
-    }else{
+    } else {
         racesToShow = getUpcomingRaces(allRaces);
-}
+    }
     listEl.textContent = "";
     if (racesToShow.length === 0) {
 
@@ -277,7 +256,7 @@ function renderSchedule() {
         li.className = "empty-state";
 
         if (allRaces.length === 0) {
-            li.textContent ="No races available this season.";
+            li.textContent = "No races available this season.";
         } else {
             li.textContent = "No upcoming races remaining this season.";
         }
@@ -292,7 +271,9 @@ function renderSchedule() {
         const li = document.createElement("li");
 
         const title = document.createElement("strong");
-        title.textContent =`Round ${race.round}: ${race.raceName}`;
+        const flag = createFlagImg(race.Circuit?.Location?.country);
+        if (flag) title.appendChild(flag);
+        title.append(`Round ${race.round}: ${race.raceName}`);
 
         const circuit = document.createElement("div");
         circuit.className = "race-circuit";
@@ -310,14 +291,14 @@ function renderSchedule() {
 }
 
 //filters the displayed standings based on the name types in search box
-function filterDrivers(){
+function filterDrivers() {
     const driverSearch = document.querySelector("#driver-search");
     const searchText = driverSearch.value.trim().toLowerCase();
 
     const standingsLoaded = document.querySelector("#standings-loaded");
 
 
-    if (standingsLoaded.classList.contains("hidden")){
+    if (standingsLoaded.classList.contains("hidden")) {
         return;
     }
     const rows = document.querySelectorAll("#standings-body tr");
@@ -325,12 +306,12 @@ function filterDrivers(){
     const searchEmptyEl = document.querySelector("#search-empty");
     let matchingCount = 0;
 
-    rows.forEach((row) =>{
+    rows.forEach((row) => {
         const driverName = row.cells[1].textContent.toLowerCase();
         const matches = driverName.includes(searchText);
 
         row.classList.toggle("hidden", !matches);
-        if(matches){
+        if (matches) {
             matchingCount++;
         }
     });
@@ -341,14 +322,14 @@ function filterDrivers(){
     searchEmptyEl.classList.toggle("hidden", !noMatches);
 }
 
-function getUpcomingRaces(races){
+function getUpcomingRaces(races) {
     const today = new Date();
 
     const upcomingRaces = races.filter((race) => {
         const raceDateTime = `${race.date}T${race.time ?? "23:59:59Z"}`;
         const raceDate = new Date(raceDateTime);
 
-         if (Number.isNaN(raceDate.getTime())) {
+        if (Number.isNaN(raceDate.getTime())) {
             return false;
         }
 
@@ -366,7 +347,7 @@ function getUpcomingRaces(races){
         );
         return dateA - dateB;
     });
-     return upcomingRaces;
+    return upcomingRaces;
 }
 
 document.querySelector("#filter-form").addEventListener("submit", (event) => {

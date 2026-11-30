@@ -4,6 +4,7 @@ import {
     fetchJson,
     getSavedItem,
     initColorblindToggle,
+    createFlagImg,
 } from "./shared.js";
 
 const CONSTRUCTORS_URL = "https://api.jolpi.ca/ergast/f1/current/constructorstandings.json";
@@ -52,7 +53,10 @@ async function loadConstructors() {
             teamTd.appendChild(badge);
 
             const natTd = document.createElement("td");
-            natTd.textContent = constructor.nationality ?? "N/A";
+            const nat = constructor.nationality ?? "N/A";
+            const flag = createFlagImg(nat);
+            if (flag) natTd.appendChild(flag);
+            natTd.append(nat);
 
             const winsTd = document.createElement("td");
             winsTd.textContent = entry.wins;

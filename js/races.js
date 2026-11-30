@@ -2,6 +2,7 @@ import {
     TEAM_COLOR_MAP,
     fetchJson,
     initColorblindToggle,
+    createFlagImg,
 } from "./shared.js";
 
 const SCHEDULE_URL = "https://api.jolpi.ca/ergast/f1/current.json";
@@ -66,7 +67,10 @@ async function loadRaceResults(round = "last") {
             return;
         }
 
-        headingEl.textContent = `Round ${race.round}: ${race.raceName} (${race.date})`;
+        headingEl.textContent = "";
+        const hostFlag = createFlagImg(race.Circuit?.Location?.country);
+        if (hostFlag) headingEl.appendChild(hostFlag);
+        headingEl.append(`Round ${race.round}: ${race.raceName}`);
 
         if (raceSelect.querySelector(`option[value="${race.round}"]`)) {
             raceSelect.value = race.round;
@@ -80,7 +84,9 @@ async function loadRaceResults(round = "last") {
             posTd.textContent = entry.position;
 
             const driverTd = document.createElement("td");
-            driverTd.textContent = `${entry.Driver.givenName} ${entry.Driver.familyName}`;
+            const driverFlag = createFlagImg(entry.Driver.nationality);
+            if (driverFlag) driverTd.appendChild(driverFlag);
+            driverTd.append(`${entry.Driver.givenName} ${entry.Driver.familyName}`);
 
             const constructor = entry.Constructor;
             const teamTd = document.createElement("td");
