@@ -61,3 +61,65 @@ The application was tested using Chrome Lighthouse, keyboard navigation, Chrome 
 - Responsive layout at 320px: [Pass]
 - Responsive layout at 1440px: [Pass]
 - HTML validation: [Pass]
+
+### Known Limitations
+Although the application achieved a Lighthouse accessibility score of 100/100, testing was primarily conducted using Google Chrome. Comprehensive testing with screen readers, alternative browsers, and other assistive technologies was not performed. As a result, full accessibility compliance cannot be guaranteed.
+
+No significant accessibility issues were identified during automated Lighthouse testing or manual keyboard navigation and responsive layout testing. However, comprehensive screen reader and cross-browser testing was not performed. These remain areas for future accessibility evaluation.
+
+## 7. AI Use Statement
+
+NotebookLM and gemini Were used to help understand eachothers work.
+
+Throughout the development of this project, AI tools such as ChatGPT were used to assist with debugging, explaining JavaScript concepts, troubleshooting API requests, reviewing code, and suggesting implementation improvements.
+
+AI was also used to assist with documentation, accessibility testing procedures, and reviewing the application against the project requirements.
+
+AI-generated suggestions were reviewed, adapted where necessary, and tested before being 
+
+## 8. Division of Work
+
+### Team Member Contributions
+
+
+### Liam McDonald
+```
+-[Driver standings and driver search functionality.]
+
+-[Driver profile pages and individual driver information.]
+
+-[LocalStorage implementation for saving and managing favourite drivers.]
+
+-[JavaScript functionality and API data handling.]
+
+-[Project documentation and README preparation.]
+```
+
+### Mike H.
+```
+-[Constructor standings and constructor information.]
+
+-[Race schedules and individual race results.]
+
+-[User interface design and CSS styling.]
+
+-[Responsive layout and navigation.]
+
+-[Colour-blind accessibility mode.]
+```
+### Shared Contributions
+```
+-Project planning and initial application design.
+
+-Research and implementation of the Jolpica F1 API.
+
+-Integration of individual features into the final application.
+
+-Debugging and functionality testing.
+
+-Accessibility testing using Google Chrome Lighthouse.
+
+-Preparation for the final project demonstration.
+
+-Final review and deployment through GitHub Pages.
+```
