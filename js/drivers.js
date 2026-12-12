@@ -110,6 +110,9 @@ async function loadDriverResults(driverId) {
 }
 
 async function loadDrivers() {
+    loadingEl.classList.remove("hidden");
+    errorEl.classList.add("hidden");
+    
     try {
         const data = await fetchJson(DRIVERS_URL);
         const drivers = data.MRData.DriverTable.Drivers ?? [];
@@ -124,6 +127,7 @@ async function loadDrivers() {
             opt.value = "";
             opt.textContent = "No drivers available";
             driverSelect.appendChild(opt);
+            driverSelect.disabled = true;
 
             loadingEl.classList.add("hidden");
 
@@ -142,31 +146,20 @@ async function loadDrivers() {
         });
         driverSelect.disabled = false;
 
-        //read URL parameter.
         const urlParams = new URLSearchParams(window.location.search);
-        //get the driver id from the URL.
-        //returns null if no driver was specified.
         const requestedDriverId = urlParams.get("driver");
-        //get the favourite driver saved in localStorage.
         const favDriver = getSavedItem(FAV_DRIVER_KEY);
-        //
-        let initialId;
-        if (driversById.has(requestedDriverId)) {
+
+        let initialId = drivers[0].driverId;
+        if (requestedDriverId && driversById.has(requestedDriverId)) {
             initialId = requestedDriverId;
-        } else if (driversById.has(favDriver?.driverId)) {
+        } else if (favDriver?.driverId && driversById.has(favDriver.driverId)) {
             initialId = favDriver.driverId;
-        } else {
-            initialId = drivers[0].driverId;
         }
 
-        //update the dropdown to show the selected driver.
         driverSelect.value = initialId;
-
-        //display the selected driver's biography.
         renderBio(driversById.get(initialId));
-
-        //fetch and display the driver's season results.
-        loadDriverResults(initialId);
+        await loadDriverResults(initialId);
 
     } catch (err) {
         loadingEl.classList.add("hidden");
