@@ -238,6 +238,7 @@ section {
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
     padding: 1.25rem;
+    min-width: 0;
 }
 
 section h2 {
@@ -494,4 +495,5 @@ footer a {
         align-items: center;
         gap: 1rem;
     }
+    
 }
