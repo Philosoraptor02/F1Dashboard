@@ -98,15 +98,12 @@ async function loadDriverResults(driverId) {
         });
 
         loadedEl.classList.remove("hidden");
-        
+
     } catch (err) {
-    loadingEl.classList.add("hidden");
-
-    driverSelect.options[0].textContent = "Could not load drivers";
-
-    errorEl.textContent = `Could not load drivers list. (${err.message})`;
-    errorEl.classList.remove("hidden");
-}
+        loadingEl.classList.add("hidden");
+        errorEl.textContent = `Could not load driver results. (${err.message})`;
+        errorEl.classList.remove("hidden");
+    }
 }
 
 async function loadDrivers() {
@@ -168,8 +165,12 @@ async function loadDrivers() {
         //fetch and display the driver's season results.
         loadDriverResults(initialId);
 
-    } catch (err) {
+    }catch (err){
+
         loadingEl.classList.add("hidden");
+
+        driverSelect.options[0].textContent = "Could not load drivers";
+
         errorEl.textContent = `Could not load drivers list. (${err.message})`;
         errorEl.classList.remove("hidden");
     }
