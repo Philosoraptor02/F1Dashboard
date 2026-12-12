@@ -75,7 +75,15 @@ Throughout the development of this project, AI tools such as ChatGPT and Gemini 
 
 AI was also used to assist with documentation, accessibility testing procedures, and reviewing the application against the project requirements.
 
-AI-generated suggestions were reviewed, adapted where necessary, and tested before being incorporated into the application.  
+AI-generated suggestions were reviewed, adapted where necessary, and tested before being incorporated into the application. 
+
+### Automated Functionality Testing
+
+ChatGPT assisted with automated functionality testing using Playwright and Chromium. Simulated API responses and browser storage were used to evaluate data rendering, search functionality, race filtering, favourite management, error handling, and responsive layouts.
+
+Initial testing identified horizontal overflow at a viewport width of 320px. This was addressed by adjusting the minimum width of CSS Grid items. Following the correction, all 26 automated checks passed in the simulated testing environment.
+
+Live API connectivity and deployment functionality were evaluated separately.
 
 ## 8. Division of Work
 
