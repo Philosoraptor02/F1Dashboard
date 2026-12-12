@@ -96,7 +96,7 @@ Live API connectivity and deployment functionality were evaluated separately.
 
 -[LocalStorage implementation for saving and managing favourite drivers.]
 
--Accessibility testing using Google Chrome Lighthouse.
+-[Accessibility testing using Google Chrome Lighthouse.]
 
 -[Project documentation and README preparation.]
 
