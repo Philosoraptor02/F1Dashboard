@@ -14,6 +14,8 @@ const errorEl = document.querySelector("#race-error");
 const loadedEl = document.querySelector("#race-loaded");
 const tbody = document.querySelector("#race-results-body");
 
+let displayedRound = null;
+
 async function loadRaceList() {
     try {
         const data = await fetchJson(SCHEDULE_URL);
@@ -37,6 +39,11 @@ async function loadRaceList() {
         });
 
         raceSelect.disabled = false;
+
+        if (displayedRound !== null) {
+            raceSelect.value = displayedRound;
+        }
+        
     } catch (err) {
         raceSelect.textContent = "";
         const opt = document.createElement("option");
@@ -72,8 +79,10 @@ async function loadRaceResults(round = "last") {
         if (hostFlag) headingEl.appendChild(hostFlag);
         headingEl.append(`Round ${race.round}: ${race.raceName}`);
 
-        if (raceSelect.querySelector(`option[value="${race.round}"]`)) {
-            raceSelect.value = race.round;
+        displayedRound = race.round;
+
+        if(raceSelect.querySelector(`option[value="${displayedRound}"]`)){
+            raceSelect.value = displayedRound;
         }
 
         tbody.textContent = "";

@@ -120,6 +120,12 @@ async function loadDrivers() {
             opt.value = "";
             opt.textContent = "No drivers available";
             driverSelect.appendChild(opt);
+
+            loadingEl.classList.add("hidden");
+
+            errorEl.textContent = "No drivers available this season.";
+            errorEl.classList.remove("hidden");
+
             return;
         }
 
@@ -149,13 +155,13 @@ async function loadDrivers() {
             initialId = drivers[0].driverId;
         }
 
-        // Update the dropdown to show the selected driver.
+        //update the dropdown to show the selected driver.
         driverSelect.value = initialId;
 
-        // Display the selected driver's biography.
+        //display the selected driver's biography.
         renderBio(driversById.get(initialId));
 
-        // Fetch and display the driver's season results.
+        //fetch and display the driver's season results.
         loadDriverResults(initialId);
 
     } catch (err) {
